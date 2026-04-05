@@ -1,0 +1,15 @@
+apps:
+  - name: new-eco-way-all-queue
+    script: artisan
+    cwd: /var/www/new-eco-way/dev/be
+    exec_mode: fork
+    interpreter: none
+    instances: 1
+    args:
+      - queue:work
+      - --queue=export,notifications,qualifications
+      - --tries=3
+      - --memory=1024
+      - --timeout=600
+      - --sleep=1
+    exec_interpreter: /usr/bin/php8.3

@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Resources\Admin\PrivacyManagement;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+final class PrivacyManagementPageTranslationResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'language_id' => $this->language_id,
+            'language_code' => $this->language->locale,
+            'title' => $this->title,
+            'text' => $this->text,
+        ];
+    }
+}
